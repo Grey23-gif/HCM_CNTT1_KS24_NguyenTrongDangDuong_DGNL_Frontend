@@ -3,6 +3,7 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import ProductFormPage from './pages/ProductFormPage.jsx';
 import ProductListPage from './pages/ProductListPage.jsx';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 function Layout() {
   return (

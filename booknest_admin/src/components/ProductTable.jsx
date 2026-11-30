@@ -1,24 +1,31 @@
 import ProductRow from './ProductRow.jsx';
 
-export default function ProductTable({ products }) {
+export default function ProductTable({ products, onEdit, onDelete }) {
   return (
-    <table>
-      <thead>
-        <tr>
-          <th>Tên</th>
-          <th>SKU</th>
-          <th>Danh mục</th>
-          <th>Giá</th>
-          <th>Tồn kho</th>
-          <th>Trạng thái</th>
-          <th>Thao tác</th>
-        </tr>
-      </thead>
-      <tbody>
-        {products.map((product) => (
-          <ProductRow key={product.id} product={product} />
-        ))}
-      </tbody>
-    </table>
+    <div className="table-responsive">
+      <table className="table table-striped table-hover align-middle">
+        <thead className="table-light">
+          <tr>
+            <th scope="col">Tên</th>
+            <th scope="col">SKU</th>
+            <th scope="col">Danh mục</th>
+            <th scope="col">Giá</th>
+            <th scope="col">Tồn kho</th>
+            <th scope="col">Trạng thái</th>
+            <th scope="col">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          {products.map((product) => (
+            <ProductRow
+              key={product.id}
+              product={product}
+              onEdit={onEdit}
+              onDelete={onDelete}
+            />
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
