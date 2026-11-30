@@ -5,8 +5,8 @@
 - **Lớp:** K24_CNTT1
 - **Link repository:**
 - **Hệ điều hành (Windows/macOS):** Windows
-- **Mã commit P2 đã nộp trước phút 90 (gõ `git log --oneline -1`):**
-- **Phiên bản Node.js (gõ `node -v`):**
+- **Mã commit P2 đã nộp trước phút 90 (gõ `git log --oneline -1`):** 1be2e773261ccf7daa21f0a759aeb8f9603880e1
+- **Phiên bản Node.js (gõ `node -v`):** v22.18.0
 
 ## 4.1. Giao diện danh sách sản phẩm
 
@@ -69,10 +69,10 @@ Trang `src/pages/ProductListPage.jsx` dùng hook `src/hooks/useProductSearch.js`
 
 ### 4.3.5. Nhật ký dùng AI (giữ – sửa – loại bỏ)
 
-| Lần | Câu lệnh chính gửi cho AI | Đoạn mã hoặc ý AI đưa ra (file) | Quyết định (giữ/sửa/loại bỏ) | Lý do | Bằng chứng kiểm chứng (chạy thử gì, kết quả) |
-|---|---|---|---|---|---|
-| 1 | “Sửa đi” sau khi AI xác định lỗi import và lỗi khi bấm **Thử lại** rồi đổi bộ lọc. | Khôi phục tên `src/utils/getErrorMessage.js` và đưa thao tác **Thử lại** vào cùng luồng xử lý `AbortController` trong hook tải sản phẩm. | Giữ | Build cần đúng đường dẫn import. Request khi bấm **Thử lại** cũng cần được hủy khi bộ lọc đổi. | Vite build thành công. Kiểm thử mô phỏng phản hồi đến sai thứ tự cho thấy kết quả của bộ lọc mới được giữ lại. |
-| 2 | Hoàn thiện mục 4.3.4 và 4.3.5 theo đề gửi kèm. | Chuyển hook đã sửa sang `src/hooks/useProductSearch.js` và dùng hook đó trong `src/pages/ProductListPage.jsx`. | Giữ | Đúng đường dẫn yêu cầu và trang danh sách sử dụng hook có xử lý hủy request. | Kiểm thử trang danh sách với `npm run api:cham`. Hook mẫu bị ghi đè kết quả khi tìm `tieu` rồi `meo`. Hook đã sửa hủy request `tieu` và giữ kết quả `meo`. |
+| Lần | Câu lệnh chính gửi cho AI                                                          | Đoạn mã hoặc ý AI đưa ra (file)                                                                                                          | Quyết định (giữ/sửa/loại bỏ) | Lý do                                                                                          | Bằng chứng kiểm chứng (chạy thử gì, kết quả)                                                                                                               |
+| --- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | “Sửa đi” sau khi AI xác định lỗi import và lỗi khi bấm **Thử lại** rồi đổi bộ lọc. | Khôi phục tên `src/utils/getErrorMessage.js` và đưa thao tác **Thử lại** vào cùng luồng xử lý `AbortController` trong hook tải sản phẩm. | Giữ                          | Build cần đúng đường dẫn import. Request khi bấm **Thử lại** cũng cần được hủy khi bộ lọc đổi. | Vite build thành công. Kiểm thử mô phỏng phản hồi đến sai thứ tự cho thấy kết quả của bộ lọc mới được giữ lại.                                             |
+| 2   | Hoàn thiện mục 4.3.4 và 4.3.5 theo đề gửi kèm.                                     | Chuyển hook đã sửa sang `src/hooks/useProductSearch.js` và dùng hook đó trong `src/pages/ProductListPage.jsx`.                           | Giữ                          | Đúng đường dẫn yêu cầu và trang danh sách sử dụng hook có xử lý hủy request.                   | Kiểm thử trang danh sách với `npm run api:cham`. Hook mẫu bị ghi đè kết quả khi tìm `tieu` rồi `meo`. Hook đã sửa hủy request `tieu` và giữ kết quả `meo`. |
 
 ## Ghi chú (không tính điểm)
 
