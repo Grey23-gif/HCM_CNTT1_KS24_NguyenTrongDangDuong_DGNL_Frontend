@@ -1,0 +1,162 @@
+body {
+  margin: 0;
+  background: #f5f7fa;
+  font-family: system-ui, sans-serif;
+  color: #1f2937;
+}
+
+.app {
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 24px;
+  background: #eb2525;
+  color: white;
+  padding: 2px;
+}
+
+.header h2 {
+  margin-left: 26px;
+}
+
+.content {
+  margin-left: 200px;
+  margin-right: 200px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.add-button {
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 16px;
+  background: #eb2525;
+  color: white;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th,
+td {
+  border: 1px solid #e5e7eb;
+  padding: 12px;
+  text-align: left;
+}
+
+.status {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.status.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status.inactive {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.stock-empty {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.edit-button {
+  padding: 6px 12px;
+  border: 1px solid #e5e7eb;
+  background-color: white;
+  border-radius: 8px;
+  cursor: pointer;
+
+}
+
+.delete-button {
+  padding: 6px 12px;
+  border: 1px solid #dc2626;
+  background-color: white;
+  color: #dc2626;
+  border-radius: 8px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .content {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0 16px;
+  }
+
+  thead {
+    display: none;
+  }
+
+  td {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    align-items: center;
+    text-align: right;
+  }
+
+
+  td::before {
+    content: attr(data-label);
+    color: #6b7280;
+    text-align: left;
+  }
+
+  td:last-child {
+    border-bottom: 0;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .status {
+    justify-self: end;
+    width: fit-content;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  tr[data-testid="product-row"] {
+    box-sizing: border-box;
+    margin-bottom: 16px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: white;
+  }
+
+  td {
+    box-sizing: border-box;
+    border: 0;
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .delete-button {
+    margin-left: 6px;
+  }
+}
